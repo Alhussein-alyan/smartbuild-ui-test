@@ -7,7 +7,7 @@
                   page is served from GitHub Pages)
    Or override without editing code:  index.html?api=https://your-backend
    ========================================================================== */
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = "https://web-production-9508f6de.up.railway.app";
 
 const AUTO_REFRESH_MS = 30000;
 const REQUEST_TIMEOUT_MS = 15000;

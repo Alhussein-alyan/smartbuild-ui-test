@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartBuild HQ · Building Operations</title>
+  <meta name="description" content="IoT and smart building telemetry dashboard for SmartBuild HQ Tower, Cairo.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏢%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<div class="app" id="appShell">
+  <aside class="sidebar" id="sidebar" aria-label="Primary workspace navigation">
+    <div class="brand-row">
+      <button type="button" class="brand" id="brandHomeBtn" title="Go to Overview" aria-label="SmartBuild HQ Home - Overview">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">SMARTBUILD HQ</span>
+          <span class="brand-sub">v2.1 · DEPI Data Engineer</span>
+        </span>
+      </button>
+      <button type="button" class="icon-btn sidebar-collapse-btn" id="sidebarCollapseBtn" title="Collapse or expand sidebar" aria-label="Collapse or expand sidebar" aria-expanded="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="nav" id="nav"></nav>
+
+    <div class="sidebar-foot">
+      <div class="scope">
+        <span class="nav-label" style="padding:0 0 6px">GLOBAL TIME SCOPE</span>
+        <div class="c-select" id="timeScopeDropdown" data-open="false">
+          <button type="button" class="c-select-btn" id="timeScopeBtn" aria-haspopup="listbox" aria-expanded="false">
+            <span class="c-select-val" id="timeScopeLabel">Last 24 hours</span>
+            <svg class="c-select-chev" viewBox="0 0 12 8" width="11" height="7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 1.5l5 5 5-5"/>
+            </svg>
+          </button>
+          <ul class="c-select-menu" id="timeScopeMenu" role="listbox" aria-label="Global time scope" hidden>
+            <li role="option" data-value="24" aria-selected="true">Last 24 hours</li>
+            <li role="option" data-value="12" aria-selected="false">Last 12 hours</li>
+            <li role="option" data-value="6" aria-selected="false">Last 6 hours</li>
+            <li role="option" data-value="0" aria-selected="false">All loaded data</li>
+          </ul>
+        </div>
+        <select id="timeScope" aria-label="Global time scope" class="sr-only-select" tabindex="-1">
+          <option value="24" selected>Last 24 hours</option>
+          <option value="12">Last 12 hours</option>
+          <option value="6">Last 6 hours</option>
+          <option value="0">All loaded data</option>
+        </select>
+      </div>
+      <div class="site">
+        <span class="nav-label" style="padding:0">SITE 01 / MAIN CAMPUS</span>
+        <span>Building Operations</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" title="Toggle navigation menu" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <span class="crumb">SMARTBUILD / OPERATIONS</span>
+      </div>
+
+      <div class="pills">
+        <span class="pill ok" id="pillHealth"><i class="dot"></i><span>CONNECTING</span></span>
+        <button class="pill warn" id="pillLive" type="button" title="Click to toggle auto-refresh (30s)"><i class="dot"></i><span>PAUSED</span></button>
+        <span class="pill" id="pillBroker">Broker: HYBRID</span>
+        <span class="pill" id="pillAlerts">Active Alerts: 0</span>
+        <button class="pill theme-btn" id="themeToggleBtn" type="button" title="Switch between Dark and Light theme" aria-label="Switch between Dark and Light theme" aria-pressed="false">
+          <span id="themeIcon" aria-hidden="true"></span>
+          <span id="themeLabel">Dark</span>
+        </button>
+        <button class="pill btn-refresh" id="refreshBtn" type="button" title="Refresh data" aria-label="Refresh data">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+          <span>Refresh</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="banner" class="banner" role="alert" hidden></div>
+      <div id="view"></div>
+    </main>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
